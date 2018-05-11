@@ -1,6 +1,8 @@
 # Benchmark Result
 
 ```
+> jmh:run -jvmArgsAppend "-Xss5m -Xms4g -Xmx4g"
+
 [info] Benchmark              (depth)  (length)   Mode  Cnt      Score      Error  Units
 [info] ArgonautBench.encode        10        10  thrpt   20  18764.106 ±  381.609  ops/s
 [info] ArgonautBench.encode        10       100  thrpt   20   1756.753 ±  128.374  ops/s
