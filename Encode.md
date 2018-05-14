@@ -5,79 +5,84 @@
 ```
 > jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxMetaspaceSize=2g -XX:MetaspaceSize=500m -Xms4g -Xmx4g -Xss2m" -rf json
 
-[info] Benchmark                          (depth)  (length)   Mode  Cnt       Score      Error  Units
-[info] ArgonautDeepBenchS.encode             1000         1  thrpt   20    1516.560 ±   26.096  ops/s
-[info] ArgonautPermBenchS.encode               10        10  thrpt   20   16319.015 ±  831.739  ops/s
-[info] ArgonautPermBenchS.encode               10       100  thrpt   20    1602.457 ±   62.573  ops/s
-[info] ArgonautPermBenchS.encode              100        10  thrpt   20    1607.285 ±  118.999  ops/s
-[info] ArgonautPermBenchS.encode              100       100  thrpt   20     129.731 ±   10.202  ops/s
-[info] CirceAutoDeepBenchS.encode            1000         1  thrpt   20    2281.099 ±  105.126  ops/s
-[info] CirceAutoPermBenchS.encode              10        10  thrpt   20   24014.508 ±  703.111  ops/s
-[info] CirceAutoPermBenchS.encode              10       100  thrpt   20    2309.652 ±   74.904  ops/s
-[info] CirceAutoPermBenchS.encode             100        10  thrpt   20    2386.601 ±   34.509  ops/s
-[info] CirceAutoPermBenchS.encode             100       100  thrpt   20     203.598 ±    6.228  ops/s
-[info] CirceDeepBenchS.encode                1000         1  thrpt   20    3436.146 ±   87.063  ops/s
-[info] CirceJacksonAutoDeepBenchB.encode     1000         1  thrpt   20     170.193 ±   21.007  ops/s
-[info] CirceJacksonAutoDeepBenchS.encode     1000         1  thrpt   20     156.544 ±    9.321  ops/s
-[info] CirceJacksonAutoPermBenchB.encode       10        10  thrpt   20   15130.241 ±  179.854  ops/s
-[info] CirceJacksonAutoPermBenchB.encode       10       100  thrpt   20    1596.253 ±   36.086  ops/s
-[info] CirceJacksonAutoPermBenchB.encode      100        10  thrpt   20     910.999 ±    9.193  ops/s
-[info] CirceJacksonAutoPermBenchB.encode      100       100  thrpt   20      79.506 ±    1.842  ops/s
-[info] CirceJacksonAutoPermBenchS.encode       10        10  thrpt   20   16297.872 ±  309.125  ops/s
-[info] CirceJacksonAutoPermBenchS.encode       10       100  thrpt   20    1590.401 ±   21.999  ops/s
-[info] CirceJacksonAutoPermBenchS.encode      100        10  thrpt   20     927.223 ±   18.134  ops/s
-[info] CirceJacksonAutoPermBenchS.encode      100       100  thrpt   20      58.256 ±    4.585  ops/s
-[info] CirceJacksonDeepBenchB.encode         1000         1  thrpt   20     185.741 ±    4.995  ops/s
-[info] CirceJacksonPermBenchB.encode           10        10  thrpt   20   19010.097 ±  986.322  ops/s
-[info] CirceJacksonPermBenchB.encode           10       100  thrpt   20    2125.023 ±   82.879  ops/s
-[info] CirceJacksonPermBenchB.encode          100        10  thrpt   20    1108.223 ±   24.373  ops/s
-[info] CirceJacksonPermBenchB.encode          100       100  thrpt   20      97.080 ±    7.348  ops/s
-[info] CircePermBenchS.encode                  10        10  thrpt   20   38541.569 ±  353.182  ops/s
-[info] CircePermBenchS.encode                  10       100  thrpt   20    3776.342 ±   27.873  ops/s
-[info] CircePermBenchS.encode                 100        10  thrpt   20    3688.978 ±   42.579  ops/s
-[info] CircePermBenchS.encode                 100       100  thrpt   20     314.270 ±    3.566  ops/s
-[info] JacksonScalaDeepBenchB.encode         1000         1  thrpt   20   12337.715 ±  260.755  ops/s
-[info] JacksonScalaDeepBenchS.encode         1000         1  thrpt   20   11914.015 ±   96.573  ops/s
-[info] JacksonScalaPermBenchB.encode           10        10  thrpt   20  132341.359 ±  955.017  ops/s
-[info] JacksonScalaPermBenchB.encode           10       100  thrpt   20   13169.721 ±   76.120  ops/s
-[info] JacksonScalaPermBenchB.encode          100        10  thrpt   20   13234.301 ±  203.898  ops/s
-[info] JacksonScalaPermBenchB.encode          100       100  thrpt   20    1369.580 ±   32.900  ops/s
-[info] JacksonScalaPermBenchS.encode           10        10  thrpt   20  127850.787 ± 1037.315  ops/s
-[info] JacksonScalaPermBenchS.encode           10       100  thrpt   20   13317.230 ±  119.622  ops/s
-[info] JacksonScalaPermBenchS.encode          100        10  thrpt   20   13523.119 ±   76.083  ops/s
-[info] JacksonScalaPermBenchS.encode          100       100  thrpt   20    1309.431 ±   14.274  ops/s
-[info] Json4sJacksonDeepBenchS.encode        1000         1  thrpt   20     968.500 ±   10.040  ops/s
-[info] Json4sJacksonPermBenchS.encode          10        10  thrpt   20    9787.938 ±   62.423  ops/s
-[info] Json4sJacksonPermBenchS.encode          10       100  thrpt   20     950.764 ±   28.207  ops/s
-[info] Json4sJacksonPermBenchS.encode         100        10  thrpt   20     973.375 ±   51.840  ops/s
-[info] Json4sJacksonPermBenchS.encode         100       100  thrpt   20      79.038 ±    2.285  ops/s
-[info] Json4sNativeDeepBenchS.encode         1000         1  thrpt   20    1166.353 ±   13.016  ops/s
-[info] Json4sNativePermBenchS.encode           10        10  thrpt   20   12275.518 ±  334.104  ops/s
-[info] Json4sNativePermBenchS.encode           10       100  thrpt   20    1242.742 ±   16.551  ops/s
-[info] Json4sNativePermBenchS.encode          100        10  thrpt   20    1202.916 ±   18.633  ops/s
-[info] Json4sNativePermBenchS.encode          100       100  thrpt   20     115.451 ±    3.142  ops/s
-[info] SprayJsonDeepBenchS.encode            1000         1  thrpt   20    3581.840 ±   32.517  ops/s
-[info] SprayJsonPermBenchS.encode              10        10  thrpt   20   39535.366 ± 1335.161  ops/s
-[info] SprayJsonPermBenchS.encode              10       100  thrpt   20    3920.551 ±  133.844  ops/s
-[info] SprayJsonPermBenchS.encode             100        10  thrpt   20    4092.361 ±   44.823  ops/s
-[info] SprayJsonPermBenchS.encode             100       100  thrpt   20     296.899 ±   39.922  ops/s
-[info] UPickleASTDeepBenchS.encode           1000         1  thrpt   20    2014.494 ±  168.240  ops/s
-[info] UPickleASTPermBenchS.encode             10        10  thrpt   20   23334.366 ±  779.853  ops/s
-[info] UPickleASTPermBenchS.encode             10       100  thrpt   20    2244.900 ±  130.338  ops/s
-[info] UPickleASTPermBenchS.encode            100        10  thrpt   20    2231.525 ±   95.343  ops/s
-[info] UPickleASTPermBenchS.encode            100       100  thrpt   20     187.757 ±   10.943  ops/s
-[info] UPickleDeepBenchS.encode              1000         1  thrpt   20    4035.575 ±  124.339  ops/s
-[info] UPicklePermBenchS.encode                10        10  thrpt   20   45486.533 ±  546.477  ops/s
-[info] UPicklePermBenchS.encode                10       100  thrpt   20    3949.890 ±  613.156  ops/s
-[info] UPicklePermBenchS.encode               100        10  thrpt   20    4445.806 ±  107.495  ops/s
-[info] UPicklePermBenchS.encode               100       100  thrpt   20     346.374 ±   44.332  ops/s
+[info] Benchmark                            (depth)  (length)   Mode  Cnt       Score      Error  Units
+[info] DeepBench.encodeArgonaut                1000         1  thrpt   20    1534.036 ±   72.895  ops/s
+[info] DeepBench.encodeCirceAuto               1000         1  thrpt   20    2277.426 ±   71.894  ops/s
+[info] DeepBench.encodeCirceAutoJackson        1000         1  thrpt   20     157.018 ±    6.102  ops/s
+[info] DeepBench.encodeCirceAutoJacksonB       1000         1  thrpt   20     178.907 ±    4.619  ops/s
+[info] DeepBench.encodeCirceManual             1000         1  thrpt   20    3244.294 ±  359.062  ops/s
+[info] DeepBench.encodeCirceManualJackson      1000         1  thrpt   20     160.282 ±   10.624  ops/s
+[info] DeepBench.encodeCirceManualJacksonB     1000         1  thrpt   20     182.020 ±    8.216  ops/s
+[info] DeepBench.encodeJackson                 1000         1  thrpt   20   11319.605 ±  200.195  ops/s
+[info] DeepBench.encodeJacksonB                1000         1  thrpt   20   11751.656 ±  218.698  ops/s
+[info] DeepBench.encodeJson4sJackson           1000         1  thrpt   20     912.681 ±   20.059  ops/s
+[info] DeepBench.encodeJson4sNative            1000         1  thrpt   20    1154.327 ±   13.314  ops/s
+[info] DeepBench.encodeSprayJson               1000         1  thrpt   20    3391.454 ±  193.561  ops/s
+[info] DeepBench.encodeUPickle                 1000         1  thrpt   20    4103.312 ±   40.479  ops/s
+[info] DeepBench.encodeUPickleAst              1000         1  thrpt   20    2059.274 ±   22.605  ops/s
+[info] PermBench.encodeArgonaut                  10        10  thrpt   20   16816.978 ±  594.467  ops/s
+[info] PermBench.encodeArgonaut                  10       100  thrpt   20    1757.338 ±   22.057  ops/s
+[info] PermBench.encodeArgonaut                 100        10  thrpt   20    1642.721 ±   60.323  ops/s
+[info] PermBench.encodeArgonaut                 100       100  thrpt   20     133.304 ±    1.915  ops/s
+[info] PermBench.encodeCirceAuto                 10        10  thrpt   20   23768.177 ±  345.312  ops/s
+[info] PermBench.encodeCirceAuto                 10       100  thrpt   20    2383.051 ±   29.523  ops/s
+[info] PermBench.encodeCirceAuto                100        10  thrpt   20    2307.951 ±   36.895  ops/s
+[info] PermBench.encodeCirceAuto                100       100  thrpt   20     206.477 ±    8.596  ops/s
+[info] PermBench.encodeCirceAutoJackson          10        10  thrpt   20   16415.559 ±  263.223  ops/s
+[info] PermBench.encodeCirceAutoJackson          10       100  thrpt   20    1650.770 ±   24.846  ops/s
+[info] PermBench.encodeCirceAutoJackson         100        10  thrpt   20     933.758 ±   11.325  ops/s
+[info] PermBench.encodeCirceAutoJackson         100       100  thrpt   20      60.453 ±    3.017  ops/s
+[info] PermBench.encodeCirceAutoJacksonB         10        10  thrpt   20   15374.379 ±  335.042  ops/s
+[info] PermBench.encodeCirceAutoJacksonB         10       100  thrpt   20    1592.801 ±   19.718  ops/s
+[info] PermBench.encodeCirceAutoJacksonB        100        10  thrpt   20     912.332 ±   11.728  ops/s
+[info] PermBench.encodeCirceAutoJacksonB        100       100  thrpt   20      81.497 ±    2.392  ops/s
+[info] PermBench.encodeCirceManual               10        10  thrpt   20   36819.413 ± 1269.045  ops/s
+[info] PermBench.encodeCirceManual               10       100  thrpt   20    3587.947 ±   64.387  ops/s
+[info] PermBench.encodeCirceManual              100        10  thrpt   20    3631.619 ±   32.949  ops/s
+[info] PermBench.encodeCirceManual              100       100  thrpt   20     308.511 ±    6.606  ops/s
+[info] PermBench.encodeCirceManualJackson        10        10  thrpt   20   22364.665 ±  262.373  ops/s
+[info] PermBench.encodeCirceManualJackson        10       100  thrpt   20    2296.322 ±   41.665  ops/s
+[info] PermBench.encodeCirceManualJackson       100        10  thrpt   20    1169.822 ±    8.735  ops/s
+[info] PermBench.encodeCirceManualJackson       100       100  thrpt   20      71.504 ±    5.430  ops/s
+[info] PermBench.encodeCirceManualJacksonB       10        10  thrpt   20   21399.165 ±  370.066  ops/s
+[info] PermBench.encodeCirceManualJacksonB       10       100  thrpt   20    2202.382 ±   22.583  ops/s
+[info] PermBench.encodeCirceManualJacksonB      100        10  thrpt   20    1112.515 ±   12.158  ops/s
+[info] PermBench.encodeCirceManualJacksonB      100       100  thrpt   20      96.984 ±    3.128  ops/s
+[info] PermBench.encodeJackson                   10        10  thrpt   20  127860.216 ± 1376.929  ops/s
+[info] PermBench.encodeJackson                   10       100  thrpt   20   13252.109 ±  134.087  ops/s
+[info] PermBench.encodeJackson                  100        10  thrpt   20   13622.915 ±  116.713  ops/s
+[info] PermBench.encodeJackson                  100       100  thrpt   20    1296.307 ±   85.023  ops/s
+[info] PermBench.encodeJacksonB                  10        10  thrpt   20  133281.917 ± 1441.127  ops/s
+[info] PermBench.encodeJacksonB                  10       100  thrpt   20   13337.341 ±  156.022  ops/s
+[info] PermBench.encodeJacksonB                 100        10  thrpt   20   13329.139 ±  142.659  ops/s
+[info] PermBench.encodeJacksonB                 100       100  thrpt   20    1404.784 ±   11.125  ops/s
+[info] PermBench.encodeJson4sJackson             10        10  thrpt   20    9411.953 ±  809.470  ops/s
+[info] PermBench.encodeJson4sJackson             10       100  thrpt   20     938.571 ±   68.912  ops/s
+[info] PermBench.encodeJson4sJackson            100        10  thrpt   20     908.513 ±   12.367  ops/s
+[info] PermBench.encodeJson4sJackson            100       100  thrpt   20      85.455 ±    2.842  ops/s
+[info] PermBench.encodeJson4sNative              10        10  thrpt   20   12111.113 ±  212.405  ops/s
+[info] PermBench.encodeJson4sNative              10       100  thrpt   20    1199.492 ±   57.410  ops/s
+[info] PermBench.encodeJson4sNative             100        10  thrpt   20    1188.398 ±   35.661  ops/s
+[info] PermBench.encodeJson4sNative             100       100  thrpt   20     116.211 ±    1.922  ops/s
+[info] PermBench.encodeSprayJson                 10        10  thrpt   20   39074.616 ± 1471.024  ops/s
+[info] PermBench.encodeSprayJson                 10       100  thrpt   20    4074.838 ±   72.985  ops/s
+[info] PermBench.encodeSprayJson                100        10  thrpt   20    3865.513 ±  161.132  ops/s
+[info] PermBench.encodeSprayJson                100       100  thrpt   20     286.882 ±   44.461  ops/s
+[info] PermBench.encodeUPickle                   10        10  thrpt   20   44170.335 ± 2131.663  ops/s
+[info] PermBench.encodeUPickle                   10       100  thrpt   20    3704.616 ±   47.373  ops/s
+[info] PermBench.encodeUPickle                  100        10  thrpt   20    4158.278 ±  168.254  ops/s
+[info] PermBench.encodeUPickle                  100       100  thrpt   20     407.544 ±   27.337  ops/s
+[info] PermBench.encodeUPickleAst                10        10  thrpt   20   21470.161 ± 1045.209  ops/s
+[info] PermBench.encodeUPickleAst                10       100  thrpt   20    2141.507 ±  204.142  ops/s
+[info] PermBench.encodeUPickleAst               100        10  thrpt   20    2055.965 ±  169.530  ops/s
+[info] PermBench.encodeUPickleAst               100       100  thrpt   20     197.788 ±    3.881  ops/s
 ```
 - json: https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/05422d017e79b12a6add89158e1879a08af0151b/json-bench-jmh-result.json
 
 Note:
-  - The reason why `-Xss` is added to the JVM option is that `StackOverflowError` will occur in:
-    - SprayJsonDeepBench.encode
-    - ArgonautDeepBench.encode
-    - UPickleDeepBench.encode
-    - Json4sNativeDeepBench.encode
+  - The reason why `-Xss` is added to the JVM option is that `StackOverflowError` will occurs in following benchmarks:
+    - spray-json
+    - argonaut
+    - uPickle
+    - json4s
 
