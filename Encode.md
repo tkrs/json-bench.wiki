@@ -1,7 +1,5 @@
 ## Benchmark Result
 
-- stdout:
-
 ```
 > jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxMetaspaceSize=2g -XX:MetaspaceSize=500m -Xms4g -Xmx4g -Xss2m" -rf json
 
@@ -77,7 +75,7 @@
 [info] PermBench.encodeUPickleAst               100        10  thrpt   20    2055.965 ±  169.530  ops/s
 [info] PermBench.encodeUPickleAst               100       100  thrpt   20     197.788 ±    3.881  ops/s
 ```
-- json: https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/05422d017e79b12a6add89158e1879a08af0151b/json-bench-jmh-result.json
+[visualized](https://jmh.morethan.io/?gist=https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/dfbf88c9829d4f5ee73c70ce74196af9bd4b5a3d/json-bench-jmh-result.json)
 
 Note:
   - The reason why `-Xss` is added to the JVM option is that `StackOverflowError` will occurs in following benchmarks:
