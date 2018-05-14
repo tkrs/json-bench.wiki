@@ -1,5 +1,7 @@
 ## Benchmark Result
 
+- stdout:
+
 ```
 > jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxMetaspaceSize=2g -XX:MetaspaceSize=500m -Xms4g -Xmx4g -Xss2m" -rf json
 
@@ -70,6 +72,7 @@
 [info] UPicklePermBenchS.encode               100        10  thrpt   20    4445.806 ±  107.495  ops/s
 [info] UPicklePermBenchS.encode               100       100  thrpt   20     346.374 ±   44.332  ops/s
 ```
+- json: https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/05422d017e79b12a6add89158e1879a08af0151b/json-bench-jmh-result.json
 
 Note:
   - The reason why `-Xss` is added to the JVM option is that `StackOverflowError` will occur in:
@@ -77,3 +80,4 @@ Note:
     - ArgonautDeepBench.encode
     - UPickleDeepBench.encode
     - Json4sNativeDeepBench.encode
+
