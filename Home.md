@@ -41,3 +41,4 @@ Note:
     - SprayJsonDeepBench.encode
     - ArgonautDeepBench.encode
     - UPickleDeepBench.encode
+    - Json4sNativeDeepBench.encode
