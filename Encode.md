@@ -49,6 +49,8 @@ sbt:json-bench> jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxM
 ## To Bytes
 
 ```
+sbt:json-bench> jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxMetaspaceSize=2g -XX:MetaspaceSize=500m -Xms4g -Xmx4g -Xss2" .*B.encode
+
 [info] Benchmark                          (depth)  (length)   Mode  Cnt       Score       Error  Units
 [info] CirceJacksonAutoDeepBenchB.encode     1000         1  thrpt   20     150.041 ±    27.006  ops/s
 [info] CirceJacksonAutoPermBenchB.encode       10        10  thrpt   20   15253.134 ±   329.050  ops/s
