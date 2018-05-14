@@ -21,3 +21,5 @@
 [info] Case5.decodeJackson         1000         1  thrpt   20   4579.979 ±  213.300  ops/s
 [info] Case5.decodeUPickle         1000         1  thrpt   20   2749.374 ±   73.186  ops/s
 ```
+
+[visualized](https://jmh.morethan.io/?gist=https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/3b7a45c53bb3297f790b6d0524d4fdf67df25ba1/json-bench-jmh-decode-result.json)
