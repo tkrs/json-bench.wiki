@@ -1,1 +1,1 @@
-- https://github.com/tkrs/json-bench/wiki/Encode-to-String
+- [Encode](https://github.com/tkrs/json-bench/wiki/Encode)
