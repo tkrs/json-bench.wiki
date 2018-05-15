@@ -1,1 +1,2 @@
 - [Encode](https://github.com/tkrs/json-bench/wiki/Encode)
+- [Decode](https://github.com/tkrs/json-bench/wiki/Decode)
