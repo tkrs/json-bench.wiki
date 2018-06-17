@@ -1,105 +1,117 @@
-```
-jmh:run -jvmArgs "-XX:+UseG1GC -XX:MaxGCPauseMillis=256 -XX:MaxMetaspaceSize=2g -XX:MetaspaceSize=500m -Xms4g -Xmx4g -Xss2m" -rf json
-```
+## Run benchmarks
 
 ```
-[info] Benchmark                       (depth)  (length)   Mode  Cnt       Score      Error  Units
-[info] Case1.decodeArgonaut                 10        10  thrpt   20   12002.994 ±  115.677  ops/s
-[info] Case1.decodeCirceAuto                10        10  thrpt   20   23284.588 ±  307.244  ops/s
-[info] Case1.decodeCirceManual              10        10  thrpt   20   30049.324 ±  482.553  ops/s
-[info] Case1.decodeJackson                  10        10  thrpt   20   47012.937 ± 1193.625  ops/s
-[info] Case1.decodeSprayJson                10        10  thrpt   20   40609.241 ± 3067.485  ops/s
-[info] Case1.decodeUPickle                  10        10  thrpt   20   24848.184 ±  267.213  ops/s
-[info] Case1.decodeUPickleAst               10        10  thrpt   20   21286.393 ± 1939.747  ops/s
-[info] Case1.encodeArgonaut                 10        10  thrpt   20   17140.751 ±  538.435  ops/s
-[info] Case1.encodeCirceAuto                10        10  thrpt   20   24253.037 ±  264.387  ops/s
-[info] Case1.encodeCirceAutoJackson         10        10  thrpt   20   16369.471 ±  316.104  ops/s
-[info] Case1.encodeCirceManual              10        10  thrpt   20   36171.342 ±  520.463  ops/s
-[info] Case1.encodeCirceManualJackson       10        10  thrpt   20   21287.233 ±  564.073  ops/s
-[info] Case1.encodeJackson                  10        10  thrpt   20  125261.945 ± 1012.288  ops/s
-[info] Case1.encodeJson4sJackson            10        10  thrpt   20    9411.356 ±  239.288  ops/s
-[info] Case1.encodeJson4sNative             10        10  thrpt   20   11989.149 ±  104.898  ops/s
-[info] Case1.encodeSprayJson                10        10  thrpt   20   37762.886 ± 1070.331  ops/s
-[info] Case1.encodeUPickle                  10        10  thrpt   20   47021.583 ±  660.983  ops/s
-[info] Case1.encodeUPickleAst               10        10  thrpt   20   26820.874 ± 1050.470  ops/s
-[info] Case2.decodeArgonaut                100        10  thrpt   20    1132.904 ±   53.907  ops/s
-[info] Case2.decodeCirceAuto               100        10  thrpt   20    2478.794 ±   44.212  ops/s
-[info] Case2.decodeCirceManual             100        10  thrpt   20    3187.301 ±   26.513  ops/s
-[info] Case2.decodeJackson                 100        10  thrpt   20    4775.163 ±   43.468  ops/s
-[info] Case2.decodeSprayJson               100        10  thrpt   20    4316.709 ±   65.708  ops/s
-[info] Case2.decodeUPickle                 100        10  thrpt   20    2751.866 ±   50.537  ops/s
-[info] Case2.decodeUPickleAst              100        10  thrpt   20    2261.093 ±   54.747  ops/s
-[info] Case2.encodeArgonaut                100        10  thrpt   20    1714.693 ±   14.995  ops/s
-[info] Case2.encodeCirceAuto               100        10  thrpt   20    2603.513 ±   59.451  ops/s
-[info] Case2.encodeCirceAutoJackson        100        10  thrpt   20    1003.300 ±   10.973  ops/s
-[info] Case2.encodeCirceManual             100        10  thrpt   20    3630.599 ±   58.897  ops/s
-[info] Case2.encodeCirceManualJackson      100        10  thrpt   20    1153.868 ±   25.196  ops/s
-[info] Case2.encodeJackson                 100        10  thrpt   20   13367.180 ±  240.335  ops/s
-[info] Case2.encodeJson4sJackson           100        10  thrpt   20     942.720 ±   27.055  ops/s
-[info] Case2.encodeJson4sNative            100        10  thrpt   20    1219.891 ±   28.784  ops/s
-[info] Case2.encodeSprayJson               100        10  thrpt   20    4145.884 ±   90.662  ops/s
-[info] Case2.encodeUPickle                 100        10  thrpt   20    4604.299 ±  122.764  ops/s
-[info] Case2.encodeUPickleAst              100        10  thrpt   20    2634.788 ±  282.972  ops/s
-[info] Case3.decodeArgonaut                 10       100  thrpt   20    1201.896 ±   15.121  ops/s
-[info] Case3.decodeCirceAuto                10       100  thrpt   20    2264.714 ±   82.883  ops/s
-[info] Case3.decodeCirceManual              10       100  thrpt   20    3041.431 ±   71.840  ops/s
-[info] Case3.decodeJackson                  10       100  thrpt   20    4940.782 ±  132.823  ops/s
-[info] Case3.decodeSprayJson                10       100  thrpt   20    4385.310 ±   97.163  ops/s
-[info] Case3.decodeUPickle                  10       100  thrpt   20    2584.518 ±   51.022  ops/s
-[info] Case3.decodeUPickleAst               10       100  thrpt   20    1913.935 ±   22.370  ops/s
-[info] Case3.encodeArgonaut                 10       100  thrpt   20    1832.304 ±   25.819  ops/s
-[info] Case3.encodeCirceAuto                10       100  thrpt   20    2424.321 ±   63.464  ops/s
-[info] Case3.encodeCirceAutoJackson         10       100  thrpt   20    1718.242 ±   74.585  ops/s
-[info] Case3.encodeCirceManual              10       100  thrpt   20    3574.201 ±  104.609  ops/s
-[info] Case3.encodeCirceManualJackson       10       100  thrpt   20    2298.670 ±   32.245  ops/s
-[info] Case3.encodeJackson                  10       100  thrpt   20   13302.951 ±   85.715  ops/s
-[info] Case3.encodeJson4sJackson            10       100  thrpt   20    1004.976 ±    9.642  ops/s
-[info] Case3.encodeJson4sNative             10       100  thrpt   20    1220.387 ±    8.261  ops/s
-[info] Case3.encodeSprayJson                10       100  thrpt   20    4283.155 ±   95.845  ops/s
-[info] Case3.encodeUPickle                  10       100  thrpt   20    4834.425 ±  146.568  ops/s
-[info] Case3.encodeUPickleAst               10       100  thrpt   20    2600.105 ±  329.080  ops/s
-[info] Case4.decodeArgonaut                100       100  thrpt   20      96.440 ±    2.333  ops/s
-[info] Case4.decodeCirceAuto               100       100  thrpt   20     235.841 ±    2.149  ops/s
-[info] Case4.decodeCirceManual             100       100  thrpt   20     281.038 ±    7.898  ops/s
-[info] Case4.decodeJackson                 100       100  thrpt   20     489.659 ±   11.662  ops/s
-[info] Case4.decodeSprayJson               100       100  thrpt   20     436.636 ±    8.551  ops/s
-[info] Case4.decodeUPickle                 100       100  thrpt   20     274.775 ±    4.449  ops/s
-[info] Case4.decodeUPickleAst              100       100  thrpt   20     181.172 ±    2.251  ops/s
-[info] Case4.encodeArgonaut                100       100  thrpt   20     140.882 ±    1.889  ops/s
-[info] Case4.encodeCirceAuto               100       100  thrpt   20     228.703 ±   11.641  ops/s
-[info] Case4.encodeCirceAutoJackson        100       100  thrpt   20      66.508 ±    2.786  ops/s
-[info] Case4.encodeCirceManual             100       100  thrpt   20     316.874 ±    4.691  ops/s
-[info] Case4.encodeCirceManualJackson      100       100  thrpt   20      69.977 ±    9.082  ops/s
-[info] Case4.encodeJackson                 100       100  thrpt   20    1333.940 ±   16.307  ops/s
-[info] Case4.encodeJson4sJackson           100       100  thrpt   20      82.957 ±    2.129  ops/s
-[info] Case4.encodeJson4sNative            100       100  thrpt   20     120.124 ±    1.784  ops/s
-[info] Case4.encodeSprayJson               100       100  thrpt   20     370.179 ±    7.360  ops/s
-[info] Case4.encodeUPickle                 100       100  thrpt   20     464.391 ±    6.492  ops/s
-[info] Case4.encodeUPickleAst              100       100  thrpt   20     221.461 ±    4.300  ops/s
-[info] Case5.decodeArgonaut               1000         1  thrpt   20    1173.287 ±   33.963  ops/s
-[info] Case5.decodeCirceAuto              1000         1  thrpt   20    2485.053 ±   29.197  ops/s
-[info] Case5.decodeCirceManual            1000         1  thrpt   20    3181.141 ±   38.773  ops/s
-[info] Case5.decodeJackson                1000         1  thrpt   20    4632.096 ±  107.967  ops/s
-[info] Case5.decodeSprayJson              1000         1  thrpt   20    3833.888 ±   41.967  ops/s
-[info] Case5.decodeUPickle                1000         1  thrpt   20    2632.533 ±   24.914  ops/s
-[info] Case5.decodeUPickleAst             1000         1  thrpt   20    1812.610 ±   36.178  ops/s
-[info] Case5.encodeArgonaut               1000         1  thrpt   20    1548.895 ±   32.623  ops/s
-[info] Case5.encodeCirceAuto              1000         1  thrpt   20    2241.715 ±   76.081  ops/s
-[info] Case5.encodeCirceAutoJackson       1000         1  thrpt   20     159.757 ±    7.874  ops/s
-[info] Case5.encodeCirceManual            1000         1  thrpt   20    3226.283 ±   70.631  ops/s
-[info] Case5.encodeCirceManualJackson     1000         1  thrpt   20     156.972 ±   16.664  ops/s
-[info] Case5.encodeJackson                1000         1  thrpt   20   11654.641 ±  202.352  ops/s
-[info] Case5.encodeJson4sJackson          1000         1  thrpt   20     910.737 ±   12.452  ops/s
-[info] Case5.encodeJson4sNative           1000         1  thrpt   20    1158.348 ±   18.129  ops/s
-[info] Case5.encodeSprayJson              1000         1  thrpt   20    3618.881 ±  109.535  ops/s
-[info] Case5.encodeUPickle                1000         1  thrpt   20    4379.551 ±   57.098  ops/s
-[info] Case5.encodeUPickleAst             1000         1  thrpt   20    2335.501 ±  273.045  ops/s
+jmh:run -rf json
 ```
 
+## Result
 
+```
+[info] Benchmark                           (depth)  (length)   Mode  Cnt       Score       Error  Units[0m
+[info] Case1.decodeArgonaut                     10        10  thrpt   20    6968.884 ±   573.087  ops/s[0m
+[info] Case1.decodeCirce                        10        10  thrpt   20   19925.881 ±  1502.608  ops/s[0m
+[info] Case1.decodeCirceAuto                    10        10  thrpt   20   13897.213 ±   808.833  ops/s[0m
+[info] Case1.decodeCirceAutoFromBytes           10        10  thrpt   20    7249.919 ±   568.478  ops/s[0m
+[info] Case1.decodeJackson                      10        10  thrpt   20   33496.360 ±   738.378  ops/s[0m
+[info] Case1.decodeJsoniterScalaFromBytes       10        10  thrpt   20  111379.593 ±  2438.619  ops/s[0m
+[info] Case1.decodeSprayJson                    10        10  thrpt   20   32020.897 ±  2388.725  ops/s[0m
+[info] Case1.decodeUPickle                      10        10  thrpt   20   19604.528 ±   311.001  ops/s[0m
+[info] Case1.decodeUPickleAst                   10        10  thrpt   20   15330.478 ±  1050.301  ops/s[0m
+[info] Case1.encodeArgonaut                     10        10  thrpt   20    9304.583 ±   397.284  ops/s[0m
+[info] Case1.encodeCirce                        10        10  thrpt   20   18962.155 ±  1762.758  ops/s[0m
+[info] Case1.encodeCirceAuto                    10        10  thrpt   20   10730.904 ±   739.270  ops/s[0m
+[info] Case1.encodeCirceAutoToBytes             10        10  thrpt   20    8462.770 ±   505.101  ops/s[0m
+[info] Case1.encodeJackson                      10        10  thrpt   20  101600.617 ±  2524.623  ops/s[0m
+[info] Case1.encodeJson4s                       10        10  thrpt   20    7783.944 ±   154.570  ops/s[0m
+[info] Case1.encodeJson4sJackson                10        10  thrpt   20    5967.562 ±   153.802  ops/s[0m
+[info] Case1.encodeJsoniterScalaToBytes         10        10  thrpt   20  384715.509 ± 15419.232  ops/s[0m
+[info] Case1.encodeSprayJson                    10        10  thrpt   20   19541.478 ±   801.425  ops/s[0m
+[info] Case1.encodeUPickle                      10        10  thrpt   20   18450.764 ±   735.804  ops/s[0m
+[info] Case1.encodeUPickleAst                   10        10  thrpt   20   12953.390 ±   376.147  ops/s[0m
+[info] Case2.decodeArgonaut                    100        10  thrpt   20     601.419 ±    53.203  ops/s[0m
+[info] Case2.decodeCirce                       100        10  thrpt   20    1914.894 ±   103.947  ops/s[0m
+[info] Case2.decodeCirceAuto                   100        10  thrpt   20    1434.354 ±    22.774  ops/s[0m
+[info] Case2.decodeCirceAutoFromBytes          100        10  thrpt   20     553.161 ±    51.711  ops/s[0m
+[info] Case2.decodeJackson                     100        10  thrpt   20    3577.741 ±    53.413  ops/s[0m
+[info] Case2.decodeJsoniterScalaFromBytes      100        10  thrpt   20   12461.435 ±   250.218  ops/s[0m
+[info] Case2.decodeSprayJson                   100        10  thrpt   20    3025.243 ±   152.833  ops/s[0m
+[info] Case2.decodeUPickle                     100        10  thrpt   20    2134.509 ±    43.801  ops/s[0m
+[info] Case2.decodeUPickleAst                  100        10  thrpt   20    1801.916 ±    87.196  ops/s[0m
+[info] Case2.encodeArgonaut                    100        10  thrpt   20     941.516 ±    77.621  ops/s[0m
+[info] Case2.encodeCirce                       100        10  thrpt   20    2206.618 ±   160.903  ops/s[0m
+[info] Case2.encodeCirceAuto                   100        10  thrpt   20    1239.450 ±    96.550  ops/s[0m
+[info] Case2.encodeCirceAutoToBytes            100        10  thrpt   20     569.024 ±    31.648  ops/s[0m
+[info] Case2.encodeJackson                     100        10  thrpt   20   10120.901 ±   352.067  ops/s[0m
+[info] Case2.encodeJson4s                      100        10  thrpt   20     778.224 ±    29.130  ops/s[0m
+[info] Case2.encodeJson4sJackson               100        10  thrpt   20     581.531 ±    30.788  ops/s[0m
+[info] Case2.encodeJsoniterScalaToBytes        100        10  thrpt   20   40275.880 ±  1120.614  ops/s[0m
+[info] Case2.encodeSprayJson                   100        10  thrpt   20    2061.568 ±   110.914  ops/s[0m
+[info] Case2.encodeUPickle                     100        10  thrpt   20    1986.908 ±    41.180  ops/s[0m
+[info] Case2.encodeUPickleAst                  100        10  thrpt   20    1310.081 ±    54.959  ops/s[0m
+[info] Case3.decodeArgonaut                     10       100  thrpt   20     662.229 ±    70.064  ops/s[0m
+[info] Case3.decodeCirce                        10       100  thrpt   20    2038.807 ±   181.125  ops/s[0m
+[info] Case3.decodeCirceAuto                    10       100  thrpt   20    1409.452 ±   119.286  ops/s[0m
+[info] Case3.decodeCirceAutoFromBytes           10       100  thrpt   20     611.666 ±    19.417  ops/s[0m
+[info] Case3.decodeJackson                      10       100  thrpt   20    3430.249 ±    57.804  ops/s[0m
+[info] Case3.decodeJsoniterScalaFromBytes       10       100  thrpt   20   13358.148 ±   395.288  ops/s[0m
+[info] Case3.decodeSprayJson                    10       100  thrpt   20    3185.494 ±   224.878  ops/s[0m
+[info] Case3.decodeUPickle                      10       100  thrpt   20    1989.475 ±    88.212  ops/s[0m
+[info] Case3.decodeUPickleAst                   10       100  thrpt   20    1726.156 ±    62.878  ops/s[0m
+[info] Case3.encodeArgonaut                     10       100  thrpt   20     922.475 ±    35.955  ops/s[0m
+[info] Case3.encodeCirce                        10       100  thrpt   20    1877.517 ±   162.428  ops/s[0m
+[info] Case3.encodeCirceAuto                    10       100  thrpt   20    1234.099 ±   160.600  ops/s[0m
+[info] Case3.encodeCirceAutoToBytes             10       100  thrpt   20     843.039 ±    46.386  ops/s[0m
+[info] Case3.encodeJackson                      10       100  thrpt   20   10141.317 ±   392.912  ops/s[0m
+[info] Case3.encodeJson4s                       10       100  thrpt   20     774.071 ±    28.561  ops/s[0m
+[info] Case3.encodeJson4sJackson                10       100  thrpt   20     605.143 ±    16.044  ops/s[0m
+[info] Case3.encodeJsoniterScalaToBytes         10       100  thrpt   20   42246.804 ±  1160.322  ops/s[0m
+[info] Case3.encodeSprayJson                    10       100  thrpt   20    1992.713 ±    79.994  ops/s[0m
+[info] Case3.encodeUPickle                      10       100  thrpt   20    1912.153 ±    42.209  ops/s[0m
+[info] Case3.encodeUPickleAst                   10       100  thrpt   20    1363.143 ±    72.945  ops/s[0m
+[info] Case4.decodeArgonaut                    100       100  thrpt   20      60.460 ±     5.923  ops/s[0m
+[info] Case4.decodeCirce                       100       100  thrpt   20     171.614 ±     8.145  ops/s[0m
+[info] Case4.decodeCirceAuto                   100       100  thrpt   20     141.338 ±     9.101  ops/s[0m
+[info] Case4.decodeCirceAutoFromBytes          100       100  thrpt   20      47.580 ±     2.723  ops/s[0m
+[info] Case4.decodeJackson                     100       100  thrpt   20     347.220 ±     4.314  ops/s[0m
+[info] Case4.decodeJsoniterScalaFromBytes      100       100  thrpt   20    1280.350 ±    20.986  ops/s[0m
+[info] Case4.decodeSprayJson                   100       100  thrpt   20     279.317 ±     2.128  ops/s[0m
+[info] Case4.decodeUPickle                     100       100  thrpt   20     209.254 ±     5.147  ops/s[0m
+[info] Case4.decodeUPickleAst                  100       100  thrpt   20     141.823 ±    10.299  ops/s[0m
+[info] Case4.encodeArgonaut                    100       100  thrpt   20      72.077 ±     3.949  ops/s[0m
+[info] Case4.encodeCirce                       100       100  thrpt   20     171.541 ±    18.259  ops/s[0m
+[info] Case4.encodeCirceAuto                   100       100  thrpt   20     100.611 ±     9.413  ops/s[0m
+[info] Case4.encodeCirceAutoToBytes            100       100  thrpt   20      51.512 ±     2.787  ops/s[0m
+[info] Case4.encodeJackson                     100       100  thrpt   20    1052.470 ±    32.409  ops/s[0m
+[info] Case4.encodeJson4s                      100       100  thrpt   20      77.101 ±     2.807  ops/s[0m
+[info] Case4.encodeJson4sJackson               100       100  thrpt   20      46.382 ±     1.857  ops/s[0m
+[info] Case4.encodeJsoniterScalaToBytes        100       100  thrpt   20    3859.755 ±    78.567  ops/s[0m
+[info] Case4.encodeSprayJson                   100       100  thrpt   20     178.294 ±     5.683  ops/s[0m
+[info] Case4.encodeUPickle                     100       100  thrpt   20     199.176 ±     4.650  ops/s[0m
+[info] Case4.encodeUPickleAst                  100       100  thrpt   20     119.009 ±     2.903  ops/s[0m
+[info] Case5.decodeArgonaut                   1000         1  thrpt   20     582.342 ±    54.984  ops/s[0m
+[info] Case5.decodeCirce                      1000         1  thrpt   20    1919.351 ±   124.786  ops/s[0m
+[info] Case5.decodeCirceAuto                  1000         1  thrpt   20    1550.215 ±   134.583  ops/s[0m
+[info] Case5.decodeCirceAutoFromBytes         1000         1  thrpt   20     211.280 ±    12.483  ops/s[0m
+[info] Case5.decodeJackson                    1000         1  thrpt   20    3454.962 ±    65.026  ops/s[0m
+[info] Case5.decodeJsoniterScalaFromBytes     1000         1  thrpt   20   12556.013 ±   334.046  ops/s[0m
+[info] Case5.decodeSprayJson                  1000         1  thrpt   20    2624.988 ±   135.981  ops/s[0m
+[info] Case5.decodeUPickle                    1000         1  thrpt   20    2056.244 ±   106.781  ops/s[0m
+[info] Case5.decodeUPickleAst                 1000         1  thrpt   20    1651.794 ±   103.850  ops/s[0m
+[info] Case5.encodeArgonaut                   1000         1  thrpt   20     940.871 ±    82.397  ops/s[0m
+[info] Case5.encodeCirce                      1000         1  thrpt   20    2046.501 ±   192.990  ops/s[0m
+[info] Case5.encodeCirceAuto                  1000         1  thrpt   20    1371.608 ±    46.173  ops/s[0m
+[info] Case5.encodeCirceAutoToBytes           1000         1  thrpt   20     121.203 ±     7.408  ops/s[0m
+[info] Case5.encodeJackson                    1000         1  thrpt   20    9262.870 ±   305.067  ops/s[0m
+[info] Case5.encodeJson4s                     1000         1  thrpt   20     758.489 ±    12.270  ops/s[0m
+[info] Case5.encodeJson4sJackson              1000         1  thrpt   20     566.815 ±    28.894  ops/s[0m
+[info] Case5.encodeJsoniterScalaToBytes       1000         1  thrpt   20   36047.485 ±   649.034  ops/s[0m
+[info] Case5.encodeSprayJson                  1000         1  thrpt   20    1859.460 ±    58.584  ops/s[0m
+[info] Case5.encodeUPickle                    1000         1  thrpt   20    1967.918 ±    43.272  ops/s[0m
+[info] Case5.encodeUPickleAst                 1000         1  thrpt   20    1299.072 ±    65.179  ops/s[0m
+```
 
 Note:
-  - [Visualized](https://jmh.morethan.io/?gist=https://gist.githubusercontent.com/tkrs/e3b92ba22a3dd0585e4bcfd53cd8f5ae/raw/5b5c3723e402b4a10b365dd86800793fe29a91ed/json-bench-jmh-result.json)
+  - [Visualized](http://jmh.morethan.io/?gist=https://gist.githubusercontent.com/tkrs/962e14ea755def4bd561ff495b64c875/raw/9797e15faf4df0120ef89f505d8739554b4bc459/jmh-result-2018-06-17.json) result
   - The reason why `-Xss` is added to the JVM option is that `StackOverflowError` will occurs in following benchmarks:
     - spray-json
     - argonaut
